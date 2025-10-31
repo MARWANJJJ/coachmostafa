@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كوتش الجيم أونلاين - حقق حلمك</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #070707;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 0px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ff6b00;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffaa00;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0f05 25%, #0d0d0d 50%, #1a0f05 75%, #0a0a0a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 10% 30%, rgba(255,140,0,0.15), transparent 25%),
+                radial-gradient(circle at 85% 70%, rgba(255,107,0,0.12), transparent 30%);
+            background-blend-mode: screen;
+            z-index: -1;
+            pointer-events: none;
+            animation: pulseGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 1.2; }
+        }
+        
+        header {
+            background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4));
+            padding: 12px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(6px);
+            border-bottom: 3px solid rgba(255, 140, 0, 0.9);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #openAuthBtn, #userMenu, #adminBtn {
+            background: linear-gradient(90deg, #ff8c00, #ff6b00);
+            border: 0;
+            padding: 6px 12px;
+            border-radius: 18px;
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255,107,0,0.2);
+            transition: transform 0.18s ease;
+            font-size: 13px;
+        }
+
+        #openAuthBtn:hover, #userMenu:hover, #adminBtn:hover { 
+            transform: translateY(-2px);
+        }
+
+        #adminBtn {
+            background: linear-gradient(90deg, #666, #444);
+            display: none;
+        }
+
+        #adminBtn.visible {
+            display: inline-block;
+        }
+
+        .brand-text {
+            font-size: 18px;
+            font-weight: 900;
+            color: #ffdca6;
+            letter-spacing: 1px;
+        }
+
+        .logo .tagline { 
+            font-size: 10px; 
+            color: rgba(255,255,255,0.7); 
+        }
+        
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff6b00, #ffa500, #ff6b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: #ccc;
+        }
+        
+        .motivation {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 100%);
+            padding: 40px 20px;
+            margin: 30px 0;
+            box-shadow: 0 8px 30px rgba(255, 107, 0, 0.3);
+        }
+        
+        .motivation-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .motivation h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+        
+        .motivation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .motivation-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+            padding: 25px;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255, 140, 0, 0.3);
+        }
+        
+        .motivation-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: rgba(255, 140, 0, 0.6);
+        }
+        
+        .motivation-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .motivation-card p {
+            font-size: 14px;
+        }
+        
+        .packages {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        
+        .packages h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #ff6b00;
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        
+        .package-card {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.9) 0%, rgba(61, 61, 61, 0.9) 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border: 3px solid rgba(255,140,0,0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 107, 0, 0.5);
+            border-color: rgba(255,140,0,0.6);
+        }
+        
+        .package-card.popular {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 50%, #ffaa00 100%);
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(255, 107, 0, 0.6);
+            border-color: rgba(255,215,0,0.6);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ffd700;
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 11px;
+        }
+        
+        .package-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+            color: #ffa500;
+        }
+        
+        .package-card.popular .price {
+            color: #fff;
+        }
+        
+        .features {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+        }
+        
+        .features li:before {
+            content: "✓ ";
+            color: #ff6b00;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        .duration-selector {
+            margin: 15px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.8), rgba(40, 40, 40, 0.8));
+            border-radius: 12px;
+            border: 2px solid rgba(255,140,0,0.5);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .duration-selector label {
+            display: block;
+            margin-bottom: 12px;
+            color: #ffa500;
+            font-weight: 800;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .duration-selector select {
+            width: 100%;
+            padding: 12px 10px;
+            border-radius: 10px;
+            background: #1a1a1a;
+            color: #fff;
+            border: 2px solid #ff8c00;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .duration-selector select:focus {
+            outline: none;
+            border-color: #ffaa00;
+            box-shadow: 0 0 0 3px rgba(255,140,0,0.25);
+        }
+        
+        .subscribe-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+        
+        .subscribe-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.4);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px 10px;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+            max-width: 500px;
+            padding: 30px 20px;
+            border-radius: 20px;
+            position: relative;
+            border: 2px solid #ff6b00;
+            width: calc(100% - 20px);
+            box-shadow: 0 10px 40px rgba(255, 107, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #ff6b00;
+            transition: transform 0.3s ease;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+        
+        .modal h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ff6b00;
+            font-size: 24px;
+            padding-right: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #ffa500;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ff6b00;
+            border-radius: 8px;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 15px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #ffa500;
+            box-shadow: 0 0 0 4px rgba(255, 140, 0, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .payment-method {
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .payment-method h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .payment-method p {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #25d366, #20ba5a);
+            color: #fff;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(37, 211, 102, 0.3);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.5);
+            border-color: rgba(37, 211, 102, 0.6);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .package-info {
+            background: rgba(255,107,0,0.2);
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff6b00;
+            text-align: center;
+        }
+
+        .package-info h3 {
+            color: #ff6b00;
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .package-info p {
+            color: #ffa500;
+            font-size: 16px;
+            margin: 6px 0;
+            display: block;
+            width: 100%;
+        }
+
+        footer {
+            background: #1a1a1a;
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 50px;
+            border-top: 2px solid #ff6b00;
+        }
+
+        footer p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        /* Admin Panel Styles */
+        .admin-container {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .admin-container.active {
+            display: block;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #2d2d2d, #3d3d3d);
+            padding: 30px;
+            border-radius: 15px;
+            border-bottom: 4px solid #ff6b00;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .admin-header h1 {
+            font-size: 32px;
+            background: linear-gradient(135deg, #ff6b00, #ffa500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.9), rgba(61, 61, 61, 0.9));
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff6b00;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .filter-section {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.9), rgba(61, 61, 61, 0.9));
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .filter-section input {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px;
+            background: rgba(30, 30, 30, 0.8);
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            background: transparent;
+            color: #ffa500;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            color: #fff;
+            border-color: #ff6b00;
+        }
+
+        .request-card {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.9), rgba(61, 61, 61, 0.9));
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .request-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.2);
+            border-color: rgba(255, 107, 0, 0.6);
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .status-pending {
+            background: rgba(255, 152, 0, 0.3);
+            color: #ffb366;
+            border: 1px solid #ff9800;
+        }
+
+        .status-accepted {
+            background: rgba(76, 175, 80, 0.3);
+            color: #4caf50;
+            border: 1px solid #4caf50;
+        }
+
+        .status-rejected {
+            background: rgba(244, 67, 54, 0.3);
+            color: #f44336;
+            border: 1px solid #f44336;
+        }
+
+        .request-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 107, 0, 0.1);
+            font-size: 13px;
+        }
+
+        .info-label {
+            color: #ffa500;
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: #ccc;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .accept-btn {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: #fff;
+        }
+
+        .accept-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .reject-btn {
+            background: linear-gradient(135deg, #f44336, #da190b);
+            color: #fff;
+        }
+
+        .reject-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .package-card.popular {
+                transform: scale(1);
+            }
+
+            .request-content {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Page -->
+    <div id="mainPage">
+        <header>
+            <nav>
+                <div class="logo">
+                    <div>
+                        <span class="brand-text">كوتش مصطفى</span>
+                        <span class="tagline">كوتش أونلاين</span>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 5px;">
+                    <button id="openAuthBtn" onclick="openAuthModal()">تسجيل / دخول</button>
+                    <button id="userMenu" style="display:none;" onclick="handleLogout()">تسجيل خروج</button>
+                    <button id="adminBtn" onclick="openAdminModal()">🔐 إدارة</button>
+                </div>
+            </nav>
+        </header>
+
+        <div class="hero">
+            <h1>حول جسمك.. غير حياتك</h1>
+            <p>رحلتك للجسم المثالي تبدأ من هنا 🔥</p>
+        </div>
+
+        <div class="motivation">
+            <div class="motivation-content">
+                <h2>ليه تختارنا؟</h2>
+                <p style="font-size: 18px; margin-bottom: 15px;">إحنا شريكك في النجاح!</p>
+                
+                <div class="motivation-grid">
+                    <div class="motivation-card">
+                        <h3>🎯 خطة شخصية</h3>
+                        <p>برنامج مخصص ليك بناء على أهدافك</p>
+                    </div>
+                    
+                    <div class="motivation-card">
+                        <h3>📊 نتائج مضمونة</h3>
+                        <p>نظام علمي مع آلاف العملاء الراضين</p>
+                    </div>
+                    
+                    <div class="motivation-card">
+                        <h3>💬 متابعة يومية</h3>
+                        <p>معاك 24/7 حتى تحقق هدفك</p>
+                    </div>
+                    
+                    <div class="motivation-card">
+                        <h3>🍎 نظام غذائي</h3>
+                        <p>أكلات لذيذة مناسبة لحياتك</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="packages">
+            <h2>اختار الباقة المناسبة 🎁</h2>
+            
+            <div class="packages-grid" id="packagesContainer">
+                <!-- Will be filled by JavaScript -->
+            </div>
+        </div>
+
+        <footer>
+            <p style="font-size: 20px; color: #ff6b00; margin-bottom: 10px;">🚀 جاهز تبدأ رحلتك؟</p>
+            <a href="https://wa.me/201270247394" target="_blank" style="display: inline-block; margin-top: 15px; background: linear-gradient(135deg, #ff8c00, #ff6b00); color: #fff; padding: 15px 30px; border-radius: 50px; font-size: 16px; font-weight: bold; text-decoration: none; box-shadow: 0 5px 20px rgba(255, 140, 0, 0.4); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                💬 تواصل عبر واتساب الآن
+            </a>
+            <p style="color: #888; margin-top: 25px;">© 2025 كوتش مصطفى | جميع الحقوق محفوظة</p>
+        </footer>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-container">
+        <div class="admin-header">
+            <h1>⚡ لوحة الإدارة</h1>
+            <button id="adminLogoutBtn" onclick="handleAdminLogout()" style="background: linear-gradient(135deg, #ff6b00, #ff8c00); border: 0; padding: 10px 20px; border-radius: 20px; color: #fff; font-weight: bold; cursor: pointer; font-size: 14px;">تسجيل خروج</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">إجمالي الطلبات</div>
+                <div class="stat-number" id="totalRequests">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">قيد الانتظار</div>
+                <div class="stat-number" id="pendingRequests">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">مقبول</div>
+                <div class="stat-number" id="acceptedRequests">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">مرفوض</div>
+                <div class="stat-number" id="rejectedRequests">0</div>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <input type="text" id="searchBox" placeholder="🔍 ابحث بالاسم أو الموبايل..." onkeyup="filterRequests()">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="setFilter('all')">الكل</button>
+                <button class="filter-btn" onclick="setFilter('pending')">⏳ قيد الانتظار</button>
+                <button class="filter-btn" onclick="setFilter('accepted')">✅ مقبول</button>
+                <button class="filter-btn" onclick="setFilter('rejected')">❌ مرفوض</button>
+            </div>
+        </div>
+
+        <div id="requestsList">
+            <!-- Will be filled by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Subscription Modal -->
+    <div id="subscriptionModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2>✨ إتمام الاشتراك</h2>
+            
+            <div class="package-info">
+                <h3 id="selectedPackage"></h3>
+                <p id="selectedDuration"></p>
+                <p id="selectedPrice" style="font-size: 20px; font-weight: bold; color: #ffaa00;"></p>
+            </div>
+            
+            <form id="subscriptionForm" onsubmit="handleSubscription(event)">
+                <div class="form-group">
+                    <label>👤 الاسم الكامل</label>
+                    <input type="text" id="fullName" required placeholder="أدخل اسمك الكامل">
+                </div>
+                
+                <div class="form-group">
+                    <label>📱 رقم الموبايل</label>
+                    <input type="tel" id="phone" required placeholder="01xxxxxxxxx">
+                </div>
+                
+                <div class="form-group">
+                    <label>✉️ البريد الإلكتروني</label>
+                    <input type="email" id="email" required placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>🏋️ كم يوم تتمرن في الأسبوع؟</label>
+                    <select id="trainingDays" required>
+                        <option value="">-- اختر عدد الأيام --</option>
+                        <option value="2">يومين في الأسبوع</option>
+                        <option value="3">3 أيام في الأسبوع</option>
+                        <option value="4">4 أيام في الأسبوع</option>
+                        <option value="5">5 أيام في الأسبوع</option>
+                        <option value="6">6 أيام في الأسبوع</option>
+                        <option value="7">7 أيام في الأسبوع</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>⚖️ وزنك الحالي (كجم)</label>
+                    <input type="number" id="weight" required placeholder="أدخل وزنك بالكيلوجرام" min="30" max="300">
+                </div>
+
+                <div class="form-group">
+                    <label>🎯 الهدف اللي بتسعى ليه</label>
+                    <select id="goal" required>
+                        <option value="">-- اختر الهدف --</option>
+                        <option value="weight_loss">فقدان وزن</option>
+                        <option value="muscle_gain">بناء عضلات</option>
+                        <option value="fitness">تحسين اللياقة</option>
+                        <option value="body_composition">تحسين تكوين الجسم</option>
+                        <option value="strength">زيادة القوة</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>🤕 هل عندك إصابات أو مشاكل صحية؟</label>
+                    <textarea id="injuries" placeholder="صف أي إصابات أو مشاكل صحية (اختياري)" style="width: 100%; padding: 12px; border: 2px solid #ff6b00; border-radius: 8px; background: #1a1a1a; color: #fff; font-size: 14px; resize: vertical; min-height: 80px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>📸 صورة الجسم الحالية</label>
+                    <input type="file" id="bodyPhoto" accept="image/*" required style="padding: 8px;">
+                    <small style="color: #888; display: block; margin-top: 5px;">صيغة الصورة: JPG, PNG</small>
+                </div>
+
+                <div class="form-group">
+                    <label>💳 صورة عملية التحويل</label>
+                    <input type="file" id="transferPhoto" accept="image/*" required style="padding: 8px;">
+                    <small style="color: #888; display: block; margin-top: 5px;">صيغة الصورة: JPG, PNG</small>
+                </div>
+                
+                <div class="payment-method">
+                    <h3>💳 طريقة الدفع</h3>
+                    <p>فودافون كاش</p>
+                    <p style="font-size: 22px; font-weight: bold;">01270247394</p>
+                    <a href="https://wa.me/201270247394" target="_blank" class="whatsapp-btn">
+                        💬 تواصل على واتساب
+                    </a>
+                </div>
+                
+                <div class="form-group">
+                    <label>🔐 رقم عملية التحويل</label>
+                    <input type="text" id="transactionId" required placeholder="أدخل رقم العملية">
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">تأكيد الاشتراك 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <button class="close-btn" onclick="closeAuthModal()">&times;</button>
+            <h2>🔑 تسجيل الدخول</h2>
+            
+            <div style="display:flex; gap:8px; justify-content:center; margin-bottom:15px;">
+                <button id="authTabLogin" type="button" onclick="showAuthTab('login')" style="padding:8px 14px; border-radius:8px; background:#222; color:#ffb366; border:1px solid rgba(255,140,0,0.3); cursor:pointer; font-size:13px; font-weight:600;">دخول</button>
+                <button id="authTabRegister" type="button" onclick="showAuthTab('register')" style="padding:8px 14px; border-radius:8px; background:#222; color:#ffdca6; border:1px solid rgba(255,140,0,0.1); cursor:pointer; font-size:13px; font-weight:600;">إنشاء</button>
+            </div>
+
+            <div id="authLogin">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="loginEmail" required placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••">
+                    </div>
+                    <button type="submit" class="submit-btn" id="loginBtn">دخول</button>
+                </form>
+            </div>
+
+            <div id="authRegister" style="display:none;">
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="regName" required placeholder="أدخل اسمك الكامل">
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="regEmail" required placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="regPassword" required placeholder="••••••">
+                    </div>
+                    <button type="submit" class="submit-btn" id="regBtn">إنشاء حساب</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <button class="close-btn" onclick="closeAdminModal()">&times;</button>
+            <h2>🔐 تسجيل دخول المدير</h2>
+            
+            <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label>📧 البريد الإلكتروني</label>
+                    <input type="email" id="adminEmail" required placeholder="aya83493@gmail.com">
+                </div>
+                <div class="form-group">
+                    <label>🔑 كلمة المرور</label>
+                    <input type="password" id="adminPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="submit-btn">دخول لوحة الإدارة</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let isAdminLoggedIn = false;
+        let subscriptions = [];
+        let currentFilter = 'all';
+        let selectedPackageName = '';
+        let selectedPackagePrice = 0;
+        let selectedDurationText = '';
+        
+        const API_URL = 'http://localhost:3000/api';
+
+        const packages = [
+            {
+                id: 'basic',
+                name: 'الباقة الأساسية',
+                prices: [
+                    { duration: 'شهر', price: 299 },
+                    { duration: 'شهرين', price: 549 },
+                    { duration: '3 شهور', price: 799 },
+                    { duration: '6 شهور', price: 1499 },
+                    { duration: 'سنة', price: 2699 }
+                ],
+                features: ['برنامج تدريبي مخصص', 'نظام غذائي أساسي', 'متابعة أسبوعية', 'مجموعة واتساب']
+            },
+            {
+                id: 'pro',
+                name: 'باقة المحترف',
+                prices: [
+                    { duration: 'شهر', price: 349 },
+                    { duration: 'شهرين', price: 649 },
+                    { duration: '3 شهور', price: 799 },
+                    { duration: '6 شهور', price: 1599 },
+                    { duration: 'سنة', price: 2999 }
+                ],
+                features: ['برنامج متقدم', 'نظام غذائي تفصيلي', 'متابعة كل 3 أيام', 'فيديوهات توضيحية']
+            },
+            {
+                id: 'gold',
+                name: 'الباقة الذهبية',
+                isPopular: true,
+                prices: [
+                    { duration: 'شهر', price: 449 },
+                    { duration: 'شهرين', price: 799 },
+                    { duration: '3 شهور', price: 999 },
+                    { duration: '6 شهور', price: 1299 },
+                    { duration: 'سنة', price: 3499 }
+                ],
+                features: ['برنامج VIP شامل', 'نظام متكامل + بدائل', 'متابعة يومية', 'مكالمات فيديو أسبوعية', 'قياسات دورية']
+            },
+            {
+                id: 'complete',
+                name: 'التحول الكامل',
+                prices: [
+                    { duration: 'شهر', price: 549 },
+                    { duration: 'شهرين', price: 999 },
+                    { duration: '3 شهور', price: 1299 },
+                    { duration: '6 شهور', price: 1799 },
+                    { duration: 'سنة', price: 1999 }
+                ],
+                features: ['برنامج سنوي متجدد', 'نظام فصلي', 'متابعة مكثفة', 'استشارات شهرية']
+            },
+            {
+                id: 'trial',
+                name: 'باقة التجربة',
+                prices: [
+                    { duration: 'شهر', price: 99 },
+                    { duration: 'شهرين', price: 179 },
+                    { duration: '3 شهور', price: 249 },
+                    { duration: '6 شهور', price: 449 },
+                    { duration: 'سنة', price: 799 }
+                ],
+                features: ['برنامج تجريبي', 'نصائح غذائية عامة', 'متابعة أولية', 'تقييم مجاني']
+            }
+        ];
+
+        function initPackages() {
+            const container = document.getElementById('packagesContainer');
+            container.innerHTML = packages.map(pkg => `
+                <div class="package-card ${pkg.isPopular ? 'popular' : ''}">
+                    ${pkg.isPopular ? '<span class="popular-badge">الأكثر مبيعاً</span>' : ''}
+                    <h3>${pkg.name}</h3>
+                    <div class="price" id="price-${pkg.id}">${pkg.prices[0].price} جنيه</div>
+                    
+                    <div class="duration-selector">
+                        <label>⏱️ اختر المدة</label>
+                        <select id="duration-${pkg.id}" onchange="updatePrice('${pkg.id}')">
+                            ${pkg.prices.map((p, i) => `<option value="${i}">${p.duration} - ${p.price} جنيه</option>`).join('')}
+                        </select>
+                    </div>
+                    
+                    <ul class="features">
+                        ${pkg.features.map(f => `<li>${f}</li>`).join('')}
+                    </ul>
+                    <button class="subscribe-btn" onclick="openModalWithDuration('${pkg.id}', '${pkg.name}')">اشترك الآن</button>
+                </div>
+            `).join('');
+        }
+
+        function updatePrice(packageType) {
+            const pkg = packages.find(p => p.id === packageType);
+            const select = document.getElementById('duration-' + packageType);
+            const priceEl = document.getElementById('price-' + packageType);
+            const price = pkg.prices[select.value].price;
+            priceEl.innerHTML = price + ' جنيه';
+        }
+
+        function openModalWithDuration(packageType, packageName) {
+            const pkg = packages.find(p => p.id === packageType);
+            const select = document.getElementById('duration-' + packageType);
+            const priceInfo = pkg.prices[select.value];
+
+            selectedPackageName = packageName;
+            selectedPackagePrice = priceInfo.price;
+            selectedDurationText = priceInfo.duration;
+
+            document.getElementById('selectedPackage').textContent = selectedPackageName;
+            document.getElementById('selectedDuration').textContent = `⏱️ ${selectedDurationText}`;
+            document.getElementById('selectedPrice').textContent = `💰 ${selectedPackagePrice} جنيه`;
+            
+            document.getElementById('subscriptionModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('subscriptionModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openAuthModal() {
+            document.getElementById('authModal').classList.add('active');
+            showAuthTab('login');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function openAdminModal() {
+            document.getElementById('adminLoginModal').classList.add('active');
+            document.getElementById('adminEmail').focus();
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminLoginModal').classList.remove('active');
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function showAuthTab(tab) {
+            const login = document.getElementById('authLogin');
+            const reg = document.getElementById('authRegister');
+            
+            if (tab === 'login') {
+                login.style.display = 'block';
+                reg.style.display = 'none';
+            } else {
+                login.style.display = 'none';
+                reg.style.display = 'block';
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            loginUser(email, password);
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            
+            registerUser(name, email, password);
+        }
+
+        async function loginUser(email, password) {
+            try {
+                const response = await fetch(`${API_URL}/users/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.ok && data.token) {
+                    currentUser = { email, token: data.token, role: data.role };
+                    localStorage.setItem('userToken', data.token);
+                    localStorage.setItem('userRole', data.role);
+                    localStorage.setItem('userEmail', email);
+                    updateAuthUI();
+                    closeAuthModal();
+                    if (data.role === 'admin') {
+                        openAdminPanel(data.token);
+                    }
+                    alert('✅ تم تسجيل الدخول بنجاح!');
+                } else {
+                    alert('❌ بيانات الدخول غير صحيحة');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('❌ خطأ في الاتصال بالسيرفر');
+            }
+        }
+
+        async function registerUser(name, email, password) {
+            try {
+                const response = await fetch(`${API_URL}/users/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.ok && data.token) {
+                    currentUser = { email, token: data.token, role: data.role };
+                    localStorage.setItem('userToken', data.token);
+                    localStorage.setItem('userRole', data.role);
+                    localStorage.setItem('userEmail', email);
+                    updateAuthUI();
+                    closeAuthModal();
+                    alert('✅ تم إنشاء الحساب بنجاح!');
+                } else {
+                    alert('❌ ' + (data.message || 'خطأ في التسجيل'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('❌ خطأ في الاتصال بالسيرفر');
+            }
+        }
+
+        function updateAuthUI() {
+            if (currentUser) {
+                document.getElementById('openAuthBtn').style.display = 'none';
+                document.getElementById('userMenu').style.display = 'block';
+                if (currentUser.role === 'admin') {
+                    document.getElementById('adminBtn').classList.add('visible');
+                }
+            } else {
+                document.getElementById('openAuthBtn').style.display = 'block';
+                document.getElementById('userMenu').style.display = 'none';
+                document.getElementById('adminBtn').classList.remove('visible');
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('userToken');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userEmail');
+            updateAuthUI();
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('mainPage').style.display = 'block';
+            alert('تم تسجيل الخروج ✅');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            loginAdmin(email, password);
+        }
+
+        async function loginAdmin(email, password) {
+            try {
+                const response = await fetch(`${API_URL}/users/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.ok && data.token && data.role === 'admin') {
+                    isAdminLoggedIn = true;
+                    currentUser = { email, token: data.token, role: 'admin' };
+                    localStorage.setItem('adminToken', data.token);
+                    localStorage.setItem('userToken', data.token);
+                    localStorage.setItem('userRole', 'admin');
+                    localStorage.setItem('userEmail', email);
+                    document.getElementById('adminBtn').classList.add('visible');
+                    document.getElementById('mainPage').style.display = 'none';
+                    document.getElementById('adminPanel').classList.add('active');
+                    closeAdminModal();
+                    loadAdminData(data.token);
+                } else {
+                    alert('❌ بيانات المدير غير صحيحة');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('❌ خطأ في الاتصال بالسيرفر');
+            }
+        }
+
+        function openAdminPanel(token) {
+            document.getElementById('mainPage').style.display = 'none';
+            document.getElementById('adminPanel').classList.add('active');
+            loadAdminData(token);
+        }
+
+        function handleAdminLogout() {
+            isAdminLoggedIn = false;
+            currentUser = null;
+            localStorage.removeItem('adminToken');
+            localStorage.removeItem('userToken');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userEmail');
+            document.getElementById('adminBtn').classList.remove('visible');
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('mainPage').style.display = 'block';
+            document.getElementById('searchBox').value = '';
+            currentFilter = 'all';
+            alert('تم تسجيل الخروج 👋');
+        }
+
+        function handleSubscription(e) {
+            e.preventDefault();
+
+            const bodyPhotoInput = document.getElementById('bodyPhoto');
+            const transferPhotoInput = document.getElementById('transferPhoto');
+            let bodyPhotoData = '';
+            let transferPhotoData = '';
+            let photoCount = 0;
+
+            if (bodyPhotoInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    bodyPhotoData = event.target.result;
+                    photoCount++;
+                    if (photoCount === 2) submitSubscription(bodyPhotoData, transferPhotoData);
+                };
+                reader.readAsDataURL(bodyPhotoInput.files[0]);
+            } else {
+                photoCount++;
+            }
+
+            if (transferPhotoInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    transferPhotoData = event.target.result;
+                    photoCount++;
+                    if (photoCount === 2) submitSubscription(bodyPhotoData, transferPhotoData);
+                };
+                reader.readAsDataURL(transferPhotoInput.files[0]);
+            } else {
+                photoCount++;
+            }
+
+            if (photoCount === 2) submitSubscription(bodyPhotoData, transferPhotoData);
+        }
+
+        function submitSubscription(bodyPhotoData, transferPhotoData) {
+            const data = {
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                trainingDays: document.getElementById('trainingDays').value,
+                weight: document.getElementById('weight').value,
+                goal: document.getElementById('goal').value,
+                injuries: document.getElementById('injuries').value || 'لا توجد',
+                bodyPhoto: bodyPhotoData,
+                transactionId: document.getElementById('transactionId').value,
+                transactionPhoto: transferPhotoData,
+                package: selectedPackageName,
+                duration: selectedDurationText,
+                price: selectedPackagePrice
+            };
+
+            fetch(`${API_URL}/subscriptions`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            }).then(res => res.json()).then(result => {
+                if (result.ok) {
+                    const message = `📋 طلب اشتراك جديد\n━━━━━━━━━━━━━\n👤 الاسم: ${data.fullName}\n📱 الموبايل: ${data.phone}\n✉️ البريد: ${data.email}\n🏋️ أيام التمرين: ${data.trainingDays} أيام\n⚖️ الوزن: ${data.weight} كجم\n🎯 الهدف: ${data.goal}\n━━━━━━━━━━━━━\n📦 الباقة: ${data.package}\n⏱️ المدة: ${data.duration}\n💰 السعر: ${data.price} جنيه\n🔐 رقم العملية: ${data.transactionId}`;
+                    
+                    window.open(`https://wa.me/201270247394?text=${encodeURIComponent(message)}`, '_blank');
+                    
+                    closeModal();
+                    alert('✅ تم إرسال طلبك بنجاح!');
+                    document.getElementById('subscriptionForm').reset();
+                }
+            }).catch(err => {
+                console.error(err);
+                alert('❌ خطأ في الإرسال');
+            });
+        }
+
+        async function loadAdminData(token) {
+            try {
+                const response = await fetch(`${API_URL}/subscriptions`, {
+                    method: 'GET',
+                    headers: { 
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.ok && Array.isArray(data.list)) {
+                    subscriptions = data.list;
+                    displayAdminPanel();
+                }
+            } catch (err) {
+                console.error(err);
+                displayAdminPanel();
+            }
+        }
+
+        function displayAdminPanel() {
+            updateStats();
+            displayRequests();
+        }
+
+        function updateStats() {
+            document.getElementById('totalRequests').textContent = subscriptions.length;
+            document.getElementById('pendingRequests').textContent = subscriptions.filter(s => s.status === 'pending').length;
+            document.getElementById('acceptedRequests').textContent = subscriptions.filter(s => s.status === 'accepted').length;
+            document.getElementById('rejectedRequests').textContent = subscriptions.filter(s => s.status === 'rejected').length;
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            displayRequests();
+        }
+
+        function filterRequests() {
+            displayRequests();
+        }
+
+        function displayRequests() {
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            let filtered = subscriptions;
+
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(s => s.status === currentFilter);
+            }
+
+            filtered = filtered.filter(s => 
+                s.full_name.toLowerCase().includes(searchTerm) || 
+                s.phone.includes(searchTerm)
+            );
+
+            const container = document.getElementById('requestsList');
+            if (filtered.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: #888;">📭 لا توجد طلبات</div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(req => `
+                <div class="request-card">
+                    <div class="request-header">
+                        <div>
+                            <h3>${req.full_name}</h3>
+                            <small style="color: #888;">📅 ${new Date(req.created_at).toLocaleDateString('ar-EG')}</small>
+                        </div>
+                        <span class="status-badge status-${req.status}">
+                            ${req.status === 'pending' ? '⏳ قيد الانتظار' : req.status === 'accepted' ? '✅ مقبول' : '❌ مرفوض'}
+                        </span>
+                    </div>
+
+                    <div class="request-content">
+                        <div>
+                            <div class="info-row"><span class="info-label">📱 الموبايل:</span> <span class="info-value">${req.phone}</span></div>
+                            <div class="info-row"><span class="info-label">✉️ البريد:</span> <span class="info-value">${req.email}</span></div>
+                            <div class="info-row"><span class="info-label">📦 الباقة:</span> <span class="info-value">${req.package}</span></div>
+                            <div class="info-row"><span class="info-label">⏱️ المدة:</span> <span class="info-value">${req.duration}</span></div>
+                            <div class="info-row"><span class="info-label">💰 السعر:</span> <span class="info-value">${req.price} جنيه</span></div>
+                            <div class="info-row"><span class="info-label">🏋️ التمرين:</span> <span class="info-value">${req.training_days} أيام</span></div>
+                            <div class="info-row"><span class="info-label">⚖️ الوزن:</span> <span class="info-value">${req.weight} كجم</span></div>
+                            <div class="info-row"><span class="info-label">🎯 الهدف:</span> <span class="info-value">${getGoalText(req.goal)}</span></div>
+                            <div class="info-row"><span class="info-label">🤕 الإصابات:</span> <span class="info-value">${req.injuries}</span></div>
+                            <div class="info-row"><span class="info-label">🔐 رقم العملية:</span> <span class="info-value">${req.transaction_id}</span></div>
+                        </div>
+                    </div>
+
+                    ${req.status === 'pending' ? `
+                        <div class="action-buttons">
+                            <button class="action-btn accept-btn" onclick="handleAdminAction(${req.id}, 'accepted', '${req.phone}', '${req.full_name}', '${req.package}', '${req.duration}', ${req.price})">✅ قبول الطلب</button>
+                            <button class="action-btn reject-btn" onclick="handleAdminAction(${req.id}, 'rejected', '${req.phone}', '${req.full_name}', '${req.package}', '${req.duration}', ${req.price})">❌ رفض الطلب</button>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function handleAdminAction(id, action, phone, name, pkg, duration, price) {
+            let message = '';
+            if (action === 'accepted') {
+                message = `✅ مرحباً ${name}!\n\nتم قبول طلب اشتراكك بنجاح! 🎉\n\n📦 الباقة: ${pkg}\n⏱️ المدة: ${duration}\n💰 السعر: ${price} جنيه\n\nسيتم التواصل معك قريباً لتفعيل البرنامج. 💪`;
+            } else {
+                message = `تم مراجعة طلبك ${name}، للأسف لم يتم قبول الطلب في الوقت الحالي. يمكنك التواصل معنا لمزيد من التفاصيل. 📞`;
+            }
+
+            const phoneNumber = phone.replace(/[^\d]/g, '');
+            window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+            
+            updateSubscriptionStatus(id, action);
+            
+            updateStats();
+            displayRequests();
+            alert('✅ تم إرسال الرسالة عبر واتس');
+        }
+
+        async function updateSubscriptionStatus(id, status) {
+            const adminToken = localStorage.getItem('adminToken') || localStorage.getItem('userToken');
+            if (!adminToken) return;
+
+            try {
+                await fetch(`${API_URL}/subscriptions/${id}/status`, {
+                    method: 'POST',
+                    headers: { 
+                        'Authorization': `Bearer ${adminToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ status })
+                });
+            } catch (err) {
+                console.error('Error updating status:', err);
+            }
+        }
+
+        function getGoalText(goal) {
+            const goals = {
+                'weight_loss': 'فقدان وزن',
+                'muscle_gain': 'بناء عضلات',
+                'fitness': 'تحسين اللياقة',
+                'body_composition': 'تحسين تكوين الجسم',
+                'strength': 'زيادة القوة'
+            };
+            return goals[goal] || goal;
+        }
+
+        window.onclick = function(event) {
+            if (event.target.id === 'subscriptionModal') closeModal();
+            if (event.target.id === 'authModal') closeAuthModal();
+            if (event.target.id === 'adminLoginModal') closeAdminModal();
+        };
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeAuthModal();
+                closeModal();
+                closeAdminModal();
+            }
+        });
+
+        initPackages();
+
+        function checkExistingLogin() {
+            const token = localStorage.getItem('userToken');
+            const email = localStorage.getItem('userEmail');
+            const role = localStorage.getItem('userRole');
+            
+            if (token && email) {
+                currentUser = { email, token, role };
+                updateAuthUI();
+                
+                if (role === 'admin') {
+                    document.getElementById('mainPage').style.display = 'none';
+                    document.getElementById('adminPanel').classList.add('active');
+                    isAdminLoggedIn = true;
+                    loadAdminData(token);
+                }
+            }
+        }
+
+        checkExistingLogin();
+    </script>
+</body>
+</html>
